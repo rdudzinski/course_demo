@@ -1,17 +1,37 @@
-
 services:
+  app:
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/var/www/course_demo
+      - /var/www/course_demo/vendor
+      - /var/www/course_demo/var
+
+  messenger_worker:
+    volumes:
+      - ./:/var/www/course_demo
+      - /var/www/course_demo/vendor
+      - /var/www/course_demo/var
+
 ###> doctrine/doctrine-bundle ###
   database:
     ports:
-      - "5432"
+      - "5432:5432"
 ###< doctrine/doctrine-bundle ###
+
+###> symfony/messenger ###
+  rabbitmq:
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+###< symfony/messenger ###
 
 ###> symfony/mailer ###
   mailer:
     image: axllent/mailpit
     ports:
-      - "1025"
-      - "8025"
+      - "1025:1025"
+      - "8025:8025"
     environment:
       MP_SMTP_AUTH_ACCEPT_ANY: 1
       MP_SMTP_AUTH_ALLOW_INSECURE: 1

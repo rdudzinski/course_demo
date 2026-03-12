@@ -19,5 +19,22 @@ services:
     App\:
         resource: '../src/'
 
+    App\Training\Domain\Repository\TrainingRepositoryInterface: '@App\Training\Infrastructure\Doctrine\DoctrineTrainingRepository'
+    App\Training\Domain\Repository\RegistrationRepositoryInterface: '@App\Training\Infrastructure\Doctrine\DoctrineRegistrationRepository'
+    App\Training\Domain\Repository\OutboxRepositoryInterface: '@App\Training\Infrastructure\Doctrine\DoctrineOutboxRepository'
+    App\Training\Domain\Repository\ProcessedMessageRepositoryInterface: '@App\Training\Infrastructure\Doctrine\DoctrineProcessedMessageRepository'
+
+    App\Training\Application\Port\CrmPortInterface: '@App\Training\Infrastructure\Integration\HttpCrm'
+    App\Training\Application\Port\MailerPortInterface: '@App\Training\Infrastructure\Integration\SymfonyMailer'
+    App\Training\Application\Port\TransactionPortInterface: '@App\Training\Infrastructure\Doctrine\DoctrineTransaction'
+
+    App\Training\Infrastructure\Integration\HttpCrm:
+        arguments:
+            $crmBaseUri: '%env(CRM_BASE_URI)%'
+
+    App\Training\Infrastructure\Integration\SymfonyMailer:
+        arguments:
+            $trainingMailFrom: '%env(TRAINING_MAIL_FROM)%'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
