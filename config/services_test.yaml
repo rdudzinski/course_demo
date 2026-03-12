@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: true
+
+    App\Training\Application\Port\CrmPortInterface:
+        alias: App\Training\Infrastructure\Integration\HttpCrm
+    App\Training\Application\Port\MailerPortInterface:
+        alias: App\Training\Infrastructure\Integration\SymfonyMailer
+    App\Training\Application\Port\TransactionPortInterface:
+        alias: App\Training\Infrastructure\Doctrine\DoctrineTransaction
+
+    App\Training\Application\Handler\PushRegistrationToCrmHandler:
+        public: true
